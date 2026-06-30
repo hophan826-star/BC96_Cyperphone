@@ -1,0 +1,241 @@
+// import các file scss _
+@import "theme/mixin";
+@import "theme/component";
+@import "theme/variable";
+@import "theme/reset";
+
+body {
+  background: var(--color-bg-light);
+  font-family: "Nunito Sans", sans-serif;
+}
+header {
+  box-shadow: 0 2px 7px rgba(128, 128, 128, 0.18);
+  //0 : không lệchj trái/phải
+  // 2px lệnh dưới 2px
+  // 4px: độ mờ blur
+  //
+  position: fixed;
+  background: $bg-light;
+  width: 100%;
+  z-index: 99;
+  .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    .logo {
+      a {
+        color: $text-primary;
+        font-weight: $fw-600;
+        font-size: $text-xxl;
+      }
+    }
+    nav {
+      a {
+        color: $text-blue-dark;
+        transition: all 1s;
+        position: relative;
+        &:hover {
+          color: $text-primary;
+        }
+        &::after {
+          content: "";
+          position: absolute;
+          bottom: -5px;
+
+          left: 0;
+          height: 3px;
+          width: 100%;
+          background-color: $bg-primary;
+          // transform: translateX(50%);
+          transform: scaleX(0);
+          transition: all 1s;
+        }
+        &:hover::after {
+          transform: scaleX(100%);
+          // transform: translateX(0);
+        }
+        &.active::after {
+          transform: scaleX(100%);
+        }
+      }
+      a.active {
+        color: $text-primary;
+      }
+    }
+    a {
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: $fw-500;
+    }
+  }
+}
+
+.banner {
+  background-image: var(--url-bg-img);
+  background-position: bottom center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding: 200px 0;
+  .banner-content {
+    height: 600px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    .phone-info {
+      h1 {
+        @include styleText(60px, $fw-900, $text-primary);
+      }
+      h2 {
+        @include styleText($text-xxl, $fw-500, $text-blue-dark);
+        padding-top: 25px;
+      }
+      p {
+        @include styleText($text-sm, $fw-400, $text-gray);
+        padding-top: 50px;
+        padding-bottom: 20px;
+      }
+      button.info {
+        @include styleBtn($text-primary, $bg-white, $text-white, $bg-primary);
+        border: 1px solid $bg-primary;
+      }
+      button.shop {
+        @include styleBtn($text-white, $bg-primary, $text-primary, $bg-white);
+        border: 1px solid $bg-primary;
+      }
+    }
+    .phone-img {
+      img {
+        height: 500px;
+      }
+    }
+  }
+}
+
+.product {
+  padding: 100px 0px;
+  .product-content {
+    h2 {
+      @include styleText($text-xl, $fw-600, $text-blue-dark);
+      text-align: center;
+    }
+    .product-list {
+      display: flex;
+      // gap:20px;
+      flex-wrap: wrap; // tự động xuốn dòng khi hết chỗ
+      .item {
+        width: calc(100% / 3); // chia đều mỗi item chiếm 33,33%
+        .item-box {
+          margin: 10px;
+          box-shadow:
+            6px 6px 12px #e2ebfc,
+            -6px -6px 12px #e2ebfc;
+          // box-shadow: -1px 0px 15px 3px #000000;
+          padding: 20px;
+          border-radius: 5px;
+
+          .item-img {
+            img {
+              width: 100%;
+              box-shadow:
+                6px 6px 12px #e2ebfc,
+                -6px -6px 12px #e2ebfc;
+              border-radius: 5px;
+            }
+          }
+          .item-bottom {
+            .name-price {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              .prod-name,
+              .prod-price {
+                @include styleText($text-lg, $fw-600, $text-blue-dark);
+              }
+            }
+            .prod-desc {
+              @include styleText($text-base, $fw-400, $text-blue-dark);
+            }
+            .star-buy {
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              .star {
+                i {
+                  color: $text-yellow;
+                }
+              }
+              .buy {
+                button {
+                  @include styleBtn(
+                    $text-primary,
+                    $bg-light,
+                    $text-primary,
+                    $bg-light
+                  );
+                  padding: 10px 20px;
+                  border: none;
+                  box-shadow: 6px 6px 12px #e2ebfc;
+                  &:hover {
+                    box-shadow: -6px -6px 12px #e2ebfc;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+footer {
+  // bg
+  background-image: url("./../image/angle-up-light.svg");
+  background-color: $bg-primary;
+  background-repeat: no-repeat;
+  color: $text-white;
+  .footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 50px 0;
+    p {
+    }
+    nav {
+      a {
+        margin: 0 10px;
+        color: $text-white;
+        text-decoration: none;
+      }
+    }
+  }
+}
+.toggle {
+  position: fixed;
+  right: -165px;
+  top: 30%;
+  display: flex;
+  color: $text-white;
+  transition: all 0.5s;
+  &__icon::before {
+    background-color: $bg-toggle;
+    display: inline-block;
+    padding: 10px;
+    border-radius: 10px 0 0 10px;
+  }
+  &-right {
+    padding: 10px;
+    background-color: $bg-toggle;
+    p {
+      text-align: center;
+    }
+  }
+  &:hover{
+    right: 0;
+  }
+}
+
+
+
+

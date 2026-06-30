@@ -1,0 +1,46 @@
+// nền 
+$bg-primary: #2196f3;
+$bg-white: #fff;
+$bg-dark:#353536;
+$bg-light:#f6fafe;
+$bg-dark-dam:#121212;
+$bg-toggle:#2196f3;
+
+
+
+//chữ
+$text-primary: #2a74dd;
+$text-white: #fff;
+$text-blue-dark: #1d375e;
+$text-gray:#656774;
+$text-yellow: #f9d514;
+
+
+// bộ font-size
+$text-base: 16px;
+$text-sm: 14px;
+$text-lg: 20px;
+$text-xl: 25px;
+$text-xxl: 30px;
+
+
+// font-weight
+$fw-400:400;
+$fw-500:500;
+$fw-600:600;
+$fw-700:700;
+$fw-800:800;
+$fw-900:900;
+
+
+//
+
+
+:root{
+    --color-bg-light : #{$bg-light};
+    --url-bg-img: url("./../../image/product-header-bg.jpg");
+}
+body.dark{
+    --color-bg-light: #{$bg-dark-dam};
+    --url-bg-img: url("./../../image/product-header-bg-dark.jpg");
+}
